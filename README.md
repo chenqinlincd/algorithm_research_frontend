@@ -66,7 +66,8 @@
 - 主要依赖：Python 3.12、FastAPI、NumPy、soundfile、parselmouth 等，见 `requirements.txt` 和锁定的 `requirements.lock`；另有 MATLAB R2024b + TSM Toolbox 2.03 的论文原版复现脚本（`tools/matlab/`）。
 - CPU：评测虚拟机 4 vCPU / 8 GiB；不需要 GPU。
 - 依赖文件：https://github.com/Olivia498/voice_gogogo/tree/4f6b7b912eb7afe4f1af74302fe981140457bda9/requirements.txt
-- 权重（约 226 MB）下载：https://github.com/Olivia498/voice_gogogo/releases/download/v1.0-weights/models.zip （解压到 `models/`：`ecapa/` 与 `whisper-base.en/`），或运行 `python scripts/fetch_models.py`。
+- 权重（约 226 MB）下载（GitHub Release）：https://github.com/Olivia498/voice_gogogo/releases/download/v1.0-weights/models.zip （解压到 `models/`：`ecapa/` 与 `whisper-base.en/`），或运行 `python scripts/fetch_models.py`。
+- 百度网盘备份（文件夹 `N016-说话人匿名化权重`）：https://pan.baidu.com/s/1RFxxnLqwI1W_z6DocumT9g?pwd=str3 提取码：`str3`（内含 `models.zip`，约 217 MB）。
 
 安装命令（在 `voice_gogogo` 根目录）：
 
