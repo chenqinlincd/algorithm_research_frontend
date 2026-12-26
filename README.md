@@ -101,7 +101,7 @@ cd voice_gogogo
 python web/server.py --host 0.0.0.0 --port 8000
 ```
 
-线上服务：http://120.46.212.205:8000 （平台适配接口为 `POST /api/platform/anonymize`；需拉取 `main` 的 `4f6b7b9` 并重启后生效）。
+线上服务：http://120.46.212.205:8000 （平台适配接口 `POST /api/platform/anonymize` 已上线，实测可用）。
 
 **第一次运行（样例）：** 目标方法选 `pv-tsm`，`span=35`，`direction=up`，`seed=1`，上传 `public/samples/group_n016_speaker_anonymization/p257_009.wav`。本次抽到 +4 半音；处理后返回匿名 wav、波形对比图与 JSON 报告；可在结果卡片预览/下载。换 `method=pvlock`，同参数可对比可懂度的恢复。
 
@@ -122,7 +122,7 @@ python web/server.py --host 0.0.0.0 --port 8000
 ## 8. 验证与已知限制
 
 - 实际执行过的测试：`pnpm run test`（等价 npm test）6/6 通过，`pnpm run build` 成功（1589 modules）；平台 contract 的 `validateManifest` / 默认参数校验通过；`python -m py_compile web/server.py` 通过。样例指标见项目报告（VCTK 480 句 / 40 说话人；LibriSpeech 40 句控制实验）。
-- 接口当前是否可用：在线演示 http://120.46.212.205:8000 可访问（`/api/meta`、`/api/anonymize` 等可用）。**`/api/platform/anonymize` 是本次提交才新增的，需把 `4f6b7b9` 拉取到服务器并重启服务后才生效**；部署前平台页面会报接口失败。
+- 接口当前是否可用：在线演示 http://120.46.212.205:8000 可访问；`/api/platform/anonymize` 已上线并完成端到端验证：用 p257_009.wav、method=pv-tsm、span=35、direction=up、seed=1 的 multipart 请求返回 200（message：“匿名化完成：PV-TSM，+4 半音”），artifacts 3 个（匿名 wav、对比 png、json 报告），下载均 200 且 CORS 为 `*`。
 - 已知问题 / 尚未完成：自训 x-vector 的绝对 EER 不能与论文对齐（只比排序）；未完整复现 VPC 2022 半知情攻击；仅验证相位锁定这一个开关，未提出新的相位约束算法；VCTK 只用了 40 位说话人 480 句，置信区间尚未做；未做人工听测。
 - 耗时、资源与取消：纯 CPU；单句约几秒（取决于长度与 CPU）。接口是同步请求，无异步任务 ID；前端取消等待不会停止已开始的请求，已生成文件会留在 `outputs/web/`，需按上面的方法手工清理。
 
